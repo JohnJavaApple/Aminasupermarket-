@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Amina Super Market</title>
+  <link rel="icon" type="image/jpeg" href="icon.jpeg">
+  <style>
+    body {
+      background-color: blue;
+      color: magenta;
+      font-family: Arial, sans-serif;
+    }
+    .container {
+      width: 300px;
+      margin: 50px auto;
+      padding: 20px;
+      border: 1px solid magenta;
+      border-radius: 10px;
+      box-shadow: 0 0 10px magenta;
+    }
+    label {
+      display: block;
+      margin-bottom: 10px;
+    }
+    input[type="text"], input[type="password"], input[type="number"] {
+      width: 100%;
+      height: 30px;
+      margin-bottom: 20px;
+      padding: 10px;
+      border: 1px solid magenta;
+      border-radius: 5px;
+    }
+    button {
+      width: 100%;
+      height: 40px;
+      background-color: magenta;
+      color: blue;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: blue;
+      color: magenta;
+    }
+    .result {
+      margin-top: 20px;
+    }
+    .login-form {
+      display: block;
+    }
+    .main-content {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container login-form">
+    <h2>Login</h2>
+    <label for="username">Username:</label>
+    <input type="text" id="username" />
+    <label for="password">Password:</label>
+    <input type="password" id="password" />
+    <button id="login">Login</button>
+    <p id="error-message"></p>
+  </div>
+  <div class="container main-content">
+    <h2>Amina Super Market</h2>
+    <label for="itemName">Item Name:</label>
+    <input type="text" id="itemName" />
+    <label for="quantity">Quantity:</label>
+    <input type="number" id="quantity" />
+    <label for="price">Price:</label>
+    <input type="number" id="price" step="0.01" />
+    <button id="calculate">Calculate</button>
+    <div class="result">
+      <p id="total"></p>
+      <p id="discount"></p>
+      <p id="profit"></p>
+    </div>
+    <button id="logout">Logout</button>
+  </div>
+  <script>
+    let username = 'adminAmina';
+    let password = 'Amina12345';
+
+    document.getElementById("login").addEventListener("click", login);
+    document.getElementById("calculate").addEventListener("click", calculate);
+    document.getElementById("logout").addEventListener("click", logout);
+
+    function login() {
+      let inputUsername = document.getElementById("username").value;
+      let inputPassword = document.getElementById("password").value;
+      if (inputUsername === username && inputPassword === password) {
+        document.querySelector(".login-form").style.display = "none";
+        document.querySelector(".main-content").style.display = "block";
+      } else {
+        document.getElementById("error-message").innerHTML = "Invalid username or password";
+      }
+    }
+
+    function calculate() {
+      let itemName = document.getElementById("itemName").value;
+      let quantity = parseInt(document.getElementById("quantity").value);
+      let price = parseFloat(document.getElementById("price").value);
+      if (isNaN(quantity) || isNaN(price)) {
+        alert("Please enter valid numbers for quantity and price.");
+        return;
+      }
+      let total = quantity * price;
+      let discount = total * 0.012;
+      let profit = total - discount;
+      document.getElementById("total").innerHTML = `Total: ${total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      document.getElementById("discount").innerHTML = `Discount: ${discount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      document.getElementById("profit").innerHTML = `Profit: ${profit.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
